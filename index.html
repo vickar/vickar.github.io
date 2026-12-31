@@ -63,21 +63,21 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 .stage3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .stage3d canvas:active{cursor:grabbing}
 .hero .stage3d .intro{position:relative;z-index:1;background:color-mix(in srgb,var(--card) 58%,transparent);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line)}
-.space{height:350px;pointer-events:none}
-@media (max-width:720px){.space{height:570px}}
+.space{height:340px;pointer-events:none}
+@media (max-width:720px){.space{height:780px}}
 .flowbar{display:flex;justify-content:center}
-.flowbar .seg{margin:0}.flowbar .seg button{padding:7px clamp(8px,2.6vw,16px)}
+.flowbar .seg{margin:0}.flowbar .seg button{padding:7px clamp(5px,2vw,16px);font-size:clamp(11.5px,3.4vw,14px)}
 .hero #flowtext{margin:12px auto 0;text-align:center;font-size:15px;min-height:4.8em;max-width:52ch}
 </style>
 <div class="stage3d">
-<canvas id="flow" role="img" aria-label="3D data pipeline. Extract: SQL Server, Oracle, APIs, CRM. Transform: SSIS, SQL, Python, PySpark. Load: Fabric, Data Factory, SSAS, ADLS. Value: Power BI, DAX, SSRS, self-service."></canvas>
+<canvas id="flow" role="img" aria-label="3D data pipeline. Discover: stakeholders, elicitation, problem framing, requirements. Extract: SQL Server, Oracle, APIs, CRM. Transform: SSIS, SQL, Python, PySpark. Load: Fabric, Data Factory, SSAS, ADLS. Value: Power BI, DAX, SSRS, self-service."></canvas>
 <div class="intro">
 <img class="photo" src="photo.jpg" width="640" height="640" alt="Portrait of Vickar Khan">
 <h1>Data that the business can trust.</h1>
 </div>
 <div class="space"></div>
 </div>
-<div class="flowbar"><div class="seg" role="group" aria-label="Pipeline stage"><button type="button" aria-pressed="false">Extract</button><button type="button" aria-pressed="false">Transform</button><button type="button" aria-pressed="false">Load</button><button type="button" aria-pressed="false">Value</button></div></div>
+<div class="flowbar"><div class="seg" role="group" aria-label="Pipeline stage"><button type="button" aria-pressed="false">Discover</button><button type="button" aria-pressed="false">Extract</button><button type="button" aria-pressed="false">Transform</button><button type="button" aria-pressed="false">Load</button><button type="button" aria-pressed="false">Value</button></div></div>
 <p id="flowtext" aria-live="polite"></p>
 <div class="lead">
 <p>I'm an Analytics Engineer in Al Khobar, Saudi Arabia. I turn unclear requirements into pipelines, semantic models and dashboards that people actually use.</p>
@@ -180,19 +180,22 @@ document.querySelectorAll('#work details').forEach(d=>d.hidden=b.dataset.f!=='al
 (()=>{
 const cv=document.getElementById('flow'),g=cv.getContext('2d'),box=cv.parentElement,card=box.querySelector('.intro'),space=box.querySelector('.space');
 const S=[
+{n:'Discover',c:'#f0c36a',t:['Stakeholders','Elicitation','Problem framing','Requirements'],d:'Meet stakeholders, draw out requirements and pin down the real business problem.'},
 {n:'Extract',c:'#6ea8fe',t:['SQL Server','Oracle','REST APIs','CRM data'],d:'Pull data from databases, core business systems, CRM and APIs.'},
 {n:'Transform',c:'#c59bf5',t:['SSIS','SQL','Python','PySpark'],d:'Clean, reconcile and apply business rules with SSIS, SQL, Python and PySpark.'},
 {n:'Load',c:'#5fd0b0',t:['MS Fabric','Data Factory','SSAS Tabular','ADLS Gen2'],d:'Load into lakehouses, warehouses and semantic models that are ready to query.'},
 {n:'Value',c:'#e08a6b',t:['Power BI','DAX','SSRS','Self-service'],d:'Turn trusted data into dashboards, regulatory reports and faster decisions.'}];
+const Q=['Why don\u2019t our numbers match?','Which campaign paid off?','Why does this take 4 days?','Where are we losing money?'];
+const A=['Reconciled, accurate numbers','Clear campaign results','Answers in seconds','Gaps found and fixed'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,narrow=false,sel=-1,yaw=0,userYaw=0,drag=null,hits=[],col={},seen=true,t=0,last=0;
 const tabs=[...document.querySelectorAll('.flowbar button')],text=document.getElementById('flowtext');
-function pick(i){sel=i;tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));text.textContent=i<0?'Drag to rotate. Tap a stage to see what happens there.':S[i].d+' Tools: '+S[i].t.join(', ')+'.';if(still)draw()}
+function pick(i){sel=i;tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));text.textContent=i<0?'Scattered questions go in, trusted answers come out. Drag to rotate, or tap a stage.':S[i].d+' Tools: '+S[i].t.join(', ')+'.';if(still)draw()}
 tabs.forEach((b,i)=>b.onclick=()=>pick(sel===i?-1:i));
 function colors(){const c=getComputedStyle(document.documentElement);['bg','ink','mute','card','raise','accent'].forEach(k=>col[k]=c.getPropertyValue('--'+k).trim())}
 function size(){const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);narrow=W<680;draw()}
-const pos=i=>narrow?[-Math.min(W*.31,120),(i-1.5)*138,0]:[(i-1.5)*Math.min(W/4.2,232),0,0];
-function P(x,y,z){const a=yaw,p=.42,cy=card.offsetHeight+space.offsetHeight/2+(narrow?14:40);
+const pos=i=>narrow?[-Math.min(W*.31,120),(i-2)*132,0]:[(i-2)*Math.min(W/5.2,186),0,0];
+function P(x,y,z){const a=yaw,p=.42,cy=card.offsetHeight+(narrow?space.offsetHeight/2:262);
  if(narrow){x+=Math.min(W*.31,120)}
  let X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);
  const Y=y+(narrow?Z*.3:Z*Math.sin(p)*-1),k=900/(900+Z);
@@ -201,7 +204,13 @@ function poly(pts,fill,alpha,stroke){g.beginPath();pts.forEach((p,i)=>i?g.lineTo
 function prism(x,y,z,r,h,n,rot,fill,edge){const top=[],bot=[];for(let i=0;i<n;i++){const a=rot+i/n*Math.PI*2,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;top.push(P(px,y-h,pz));bot.push(P(px,y,pz))}
  const faces=top.map((p,i)=>{const j=(i+1)%n;return[p,top[j],bot[j],bot[i]]}).sort((a,b)=>(b[0][3]+b[1][3])-(a[0][3]+a[1][3]));
  faces.forEach(f=>{poly(f,col.card,1);poly(f,fill,.5,edge)});poly(top,col.card,1);poly(top,fill,.8,edge)}
-function model(i,x,y,z){const c=S[i].c;
+function knot(x,y,z,c){g.strokeStyle=c;g.lineWidth=2;g.beginPath();for(let k=0;k<=90;k++){const u=k/90*Math.PI*2,p=P(x+Math.sin(3*u+t*.7)*24,y-24+Math.sin(4*u)*19,z+Math.cos(5*u+t*.5)*22);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+ g.fillStyle=col.ink;g.font='700 17px -apple-system,Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';[[-30,-44],[28,-36],[4,-55]].forEach(([a,b],k)=>{const p=P(x+a,y+b+Math.sin(t*2+k*2)*4,z);g.fillText('?',p[0],p[1])})}
+function bubble(label,i,done){const u=still?.5:(t/3.4+(done?.5:0))%1,n=Math.floor(t/3.4+(done?.5:0))%4,a=Math.min(1,u*6,(1-u)*6),[x,y,z]=pos(i);
+ const p=P(x+(narrow?Math.min(W*.31,120):0),narrow?y+(done?80:-95):y-222,z),fs=narrow?13:13.5;g.font=`600 ${fs}px -apple-system,Inter,"Segoe UI",Roboto,sans-serif`;
+ const txt=(done?'\u2713  ':'')+label[n],w=g.measureText(txt).width+28,h=34,cx=narrow?W/2:Math.max(w/2+2,Math.min(W-w/2-2,p[0])),cy=p[1]-(a-1)*8;
+ g.globalAlpha=a;g.beginPath();g.roundRect?g.roundRect(cx-w/2,cy-h/2,w,h,14):g.rect(cx-w/2,cy-h/2,w,h);g.fillStyle=S[i].c;g.fill();g.fillStyle='#1f1e1d';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,cx,cy+1);g.globalAlpha=1}
+function model(i,x,y,z){const c=S[i].c;if(i===0){knot(x,y,z,c);return}i--;
  if(i===0){for(let k=0;k<3;k++)prism(x,y-k*13,z,19,10,14,0,c,null)}
  if(i===1){prism(x,y-6-Math.sin(t*2)*3,z,23,28,4,t*.9,c,c)}
  if(i===2){for(let k=0;k<3;k++)prism(x,y-k*14-Math.sin(t*2+k)*2,z,28,5,4,Math.PI/4,c,c)}
@@ -214,19 +223,19 @@ function chip(label,x,y,z,c,on){const p=P(x,y,z),k=p[2],fs=(narrow?12:13)*k;g.fo
 function draw(){if(!W)return;g.clearRect(0,0,W,H);hits=[];
  for(let i=0;i<70;i++){const a=yaw*1.6+t*.03,x=((i*197)%101/101-.5)*W*1.3,z=((i*89)%97/97-.5)*420,y=((i*131)%103/103)*H,X=x*Math.cos(a)-z*Math.sin(a),k=900/(900+x*Math.sin(a)+z*Math.cos(a));
   g.globalAlpha=.4*k;g.fillStyle=S[i%4].c;g.beginPath();g.arc(W/2+X*k,y,2.6*k,0,7);g.fill()}g.globalAlpha=1;
- for(let i=0;i<3;i++){const a=pos(i),b=pos(i+1);
+ for(let i=0;i<4;i++){const a=pos(i),b=pos(i+1);
   g.strokeStyle=col.mute;g.globalAlpha=.35;g.setLineDash([3,6]);g.beginPath();const p=P(...a),q=P(...b);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([]);g.globalAlpha=1;
-  for(let k=0;k<7;k++){const f=(k/7+t*.22)%1,j=i===0?Math.sin(k*7+t*3)*11:0,d=P(a[0]+(b[0]-a[0])*f+(narrow?j:0),a[1]+(b[1]-a[1])*f+(narrow?0:j),a[2]);
-   g.fillStyle=S[i+1].c;const r=3.4*d[2];i===0?g.fillRect(d[0]-r,d[1]-r,r*1.7,r*1.7):(g.beginPath(),g.arc(d[0],d[1],r,0,7),g.fill())}}
- [0,1,2,3].sort((a,b)=>P(...pos(b))[3]-P(...pos(a))[3]).forEach(i=>{const[x,y,z]=pos(i),s=S[i],on=sel===i,dim=sel>=0&&!on;
+  for(let k=0;k<7;k++){const f=(k/7+t*.22)%1,j=i===0?Math.sin(k*7+t*3)*17:i===1?Math.sin(k*5+t*2)*5:0,d=P(a[0]+(b[0]-a[0])*f+(narrow?j:0),a[1]+(b[1]-a[1])*f+(narrow?0:j),a[2]);
+   g.fillStyle=S[i+1].c;const r=3.4*d[2];i<2?g.fillRect(d[0]-r,d[1]-r,r*1.7,r*1.7):(g.beginPath(),g.arc(d[0],d[1],r,0,7),g.fill())}}
+ [0,1,2,3,4].sort((a,b)=>P(...pos(b))[3]-P(...pos(a))[3]).forEach(i=>{const[x,y,z]=pos(i),s=S[i],on=sel===i,dim=sel>=0&&!on;
   g.save();if(dim)g.filter='opacity(.35)';
   prism(x,y+14,z,on?56:50,12,6,0,s.c,on?s.c:null);model(i,x,y,z);
   const p=P(x,y+36,z);g.font=`700 ${15*p[2]}px -apple-system,Inter,"Segoe UI",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=6;g.strokeStyle=col.bg;g.strokeText(s.n,p[0],p[1]+6);g.fillStyle=col.ink;g.fillText(s.n,p[0],p[1]+6);
   hits.push([i,p[0]-55,p[1]-90,110,108]);
   s.t.forEach((l,k)=>{const bob=Math.sin(t*1.4+i*2+k)*2.5;
-   const m=Math.min(W*.31,120),small=W<320;const r=narrow?chip(l,x+m+(small?Math.min(W*.17,60):k%2?Math.min(W*.29,115):0),small?y-57+k*29+bob*.4:y-30+Math.floor(k/2)*36+bob,z,s.c,on):chip(l,x+(k%2?5:-5),y-78-k*34+bob*.5,z,s.c,on);
+   const m=Math.min(W*.31,120),small=W<320,stack=small||i===0;const r=narrow?chip(l,x+m+(small?Math.min(W*.17,60):i===0?40:k%2?Math.min(W*.29,115):0),stack?y-57+k*29+bob*.4:y-30+Math.floor(k/2)*36+bob,z,s.c,on):chip(l,x+(k%2?5:-5),y-78-k*34+bob*.5,z,s.c,on);
    hits.push([i,...r])});
-  g.restore()})}
+  g.restore()});bubble(Q,0,false);bubble(A,4,true)}
 function loop(now){const dt=Math.min((now-last)/1000||0,.05);last=now;if(seen&&!document.hidden){t+=dt;yaw=userYaw+(drag?0:Math.sin(t*.35)*(narrow?.06:.14));draw()}requestAnimationFrame(loop)}
 cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:userYaw,m:0};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!drag)return;drag.m=Math.max(drag.m,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));const lim=narrow?.3:.7;userYaw=Math.max(-lim,Math.min(lim,drag.a+(e.clientX-drag.x)/260));if(still){yaw=userYaw;draw()}};
