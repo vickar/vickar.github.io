@@ -6,6 +6,9 @@
 <title>Vickar Khan, Analytics Engineer</title>
 <meta name="claude:search" content="Portfolio website for Vickar Khan, an Analytics Engineer. It shows impact figures, selected data projects, experience, skills, certifications and contact links. It has a clean iOS-like layout with dark and light modes.">
 <meta name="description" content="Vickar Khan, Analytics Engineer in Al Khobar. Data pipelines, semantic models and self-service BI.">
+<meta property="og:title" content="Vickar Khan, Analytics Engineer">
+<meta property="og:image" content="https://vickar.github.io/photo.jpg">
+<meta property="og:url" content="https://vickar.github.io/">
 <style>
 :root{--bg:#262624;--card:#30302e;--raise:#3d3d3a;--ink:#faf9f5;--mute:#b6b3a9;--line:#ffffff17;--accent:#e08a6b;--on:#1f1e1d;color-scheme:dark}
 :root[data-theme=light]{--bg:#f2f2f7;--card:#fff;--raise:#e5e5ea;--ink:#1c1c1e;--mute:#5f5f66;--line:#00000017;--accent:#a9492a;--on:#fff;color-scheme:light}
@@ -37,8 +40,11 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 <main class="wrap">
 <style>
 .hero{padding-top:72px}
-.hero h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.035em;line-height:1.04;max-width:13ch}
+.hero h1{font-size:clamp(40px,6.4vw,64px);text-wrap:balance;letter-spacing:-.035em;line-height:1.04;max-width:13ch}
 .hero p{color:var(--mute);font-size:clamp(18px,2.4vw,21px);max-width:58ch;margin-top:20px}
+.intro{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.photo{width:clamp(220px,28vw,300px);height:auto;aspect-ratio:1;border-radius:50%;display:block}
+@media (max-width:720px){.intro{grid-template-columns:1fr;gap:24px}.photo{order:-1;width:160px}.hero{padding-top:36px}}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-block;padding:12px 22px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none}
 .btn.alt{background:var(--raise);color:var(--ink)}
@@ -50,9 +56,13 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 @media (max-width:720px){.widgets{grid-template-columns:repeat(2,1fr)}.w{min-height:144px;padding:16px}}
 </style>
 <div class="hero">
+<div class="intro"><div>
 <h1>Data that the business can trust.</h1>
 <p>I'm an Analytics Engineer in Al Khobar, Saudi Arabia. I turn unclear requirements into pipelines, semantic models and dashboards that people actually use.</p>
 <div class="btns"><a class="btn" href="#work">See my work</a><a class="btn alt" href="https://www.linkedin.com/in/vickar-khan">LinkedIn profile</a></div>
+</div>
+<img class="photo" src="photo.jpg" width="640" height="640" alt="Portrait of Vickar Khan">
+</div>
 <div class="widgets">
 <div class="w wide"><strong>~$370K</strong><span>Capital spend avoided by building a cashback engine pipeline in house, plus about $50K a year in running costs</span></div>
 <div class="w wide"><strong>Days to seconds</strong><span>Time to insight with self-service semantic models</span></div>
