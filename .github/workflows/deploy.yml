@@ -1,0 +1,48 @@
+name: Check and deploy
+
+# WHEN it runs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:          # adds a "Run workflow" button
+
+permissions:
+  contents: read
+
+jobs:
+  # CI: is this change safe to publish?
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate the HTML
+        run: npx --yes html-validate@11.30.0 index.html
+      - name: Check links, files and privacy
+        run: python3 scripts/check_site.py
+
+  # CD: publish, only if the checks passed and this is the main branch
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect only the website files
+        run: mkdir _site && cp index.html photo.jpg _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

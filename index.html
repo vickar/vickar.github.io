@@ -22,8 +22,6 @@ h2{font-size:clamp(28px,5vw,40px);margin-bottom:20px}
 section{padding:56px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
 <style>
 header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;height:56px}
@@ -32,12 +30,6 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 #theme{background:var(--raise);color:var(--ink);border:0;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
 @media (max-width:640px){header a{display:none}}
 </style>
-<header><div class="wrap">
-<b>Vickar Khan</b>
-<a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-<button id="theme" type="button">Light mode</button>
-</div></header>
-<main class="wrap">
 <style>
 .hero{padding-top:72px}
 .hero h1{font-size:clamp(40px,6.4vw,64px);text-wrap:balance;letter-spacing:-.035em;line-height:1.04;max-width:13ch}
@@ -57,7 +49,6 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 .w.wide{grid-column:span 2}.w.wide strong{color:var(--accent)}
 @media (max-width:720px){.widgets{grid-template-columns:repeat(2,1fr)}.w{min-height:144px;padding:16px}}
 </style>
-<div class="hero">
 <style>
 .stage3d{position:relative}
 .stage3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
@@ -69,6 +60,49 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 .flowbar .seg{margin:0}.flowbar .seg button{padding:7px clamp(5px,2vw,16px);font-size:clamp(11.5px,3.4vw,14px)}
 .hero #flowtext{margin:12px auto 0;text-align:center;font-size:15px;min-height:4.8em;max-width:52ch}
 </style>
+<style>
+.seg{display:inline-flex;background:var(--raise);border-radius:12px;padding:3px;margin-bottom:18px;max-width:100%}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:7px 16px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #0004;font-weight:600}
+.list{background:var(--card);border-radius:20px;overflow:hidden}
+details{border-top:1px solid var(--line)}details:first-child{border:0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:18px 20px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:18px;margin-right:auto}summary small{display:block;color:var(--mute);font-size:14px;font-weight:400;letter-spacing:0;line-height:1.55}
+summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(135deg)}
+details p{padding:0 20px 20px;color:var(--mute);max-width:70ch}
+</style>
+<style>
+.job{display:grid;grid-template-columns:220px 1fr;gap:8px 28px;background:var(--card);border-radius:20px;padding:24px;margin-bottom:14px}
+.job time{color:var(--mute);font-size:15px}.job h3{font-size:21px}.job h4{font-weight:500;color:var(--accent);margin-bottom:8px}.job p{color:var(--mute)}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+</style>
+<style>
+.group{display:grid;grid-template-columns:220px 1fr;gap:8px 28px;padding:18px 24px;border-top:1px solid var(--line)}.group:first-child{border:0}
+.group h3{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.chips li{background:var(--raise);border-radius:99px;padding:5px 13px;font-size:14px}
+@media (max-width:640px){.group{grid-template-columns:1fr;padding:18px}}
+</style>
+<style>
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.two>div{background:var(--card);border-radius:20px;padding:24px}
+.two h3{font-size:20px;margin-bottom:12px}.two ul{list-style:none}.two li{padding:9px 0;border-top:1px solid var(--line)}.two li:first-child{border:0}.two li span{display:block;color:var(--mute);font-size:14px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+<style>
+#contact{padding-bottom:56px}#contact h2{margin-bottom:8px}#contact p{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<b>Vickar Khan</b>
+<a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+<button id="theme" type="button">Light mode</button>
+</div></header>
+<main class="wrap">
+<div class="hero">
 <div class="stage3d">
 <canvas id="flow" role="img" aria-label="3D data pipeline. Discover: stakeholders, elicitation, problem framing, requirements. Extract: SQL Server, Oracle, APIs, CRM. Transform: SSIS, SQL, Python, PySpark. Load: Fabric, Data Factory, SSAS, ADLS. Value: Power BI, DAX, SSRS, self-service."></canvas>
 <div class="intro">
@@ -92,48 +126,24 @@ header a{color:var(--mute);text-decoration:none;font-size:15px}header a:hover{co
 <div class="w"><strong>6+</strong><span>Departments reached by that training</span></div>
 </div>
 </div>
-<style>
-.seg{display:inline-flex;background:var(--raise);border-radius:12px;padding:3px;margin-bottom:18px;max-width:100%}
-.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:7px 16px;border-radius:9px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #0004;font-weight:600}
-.list{background:var(--card);border-radius:20px;overflow:hidden}
-details{border-top:1px solid var(--line)}details:first-child{border:0}
-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:18px 20px}
-summary::-webkit-details-marker{display:none}
-summary div{margin-right:auto}summary h3{font-size:18px}summary small{color:var(--mute);font-size:14px}
-summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
-details[open] summary::after{transform:rotate(135deg)}
-details p{padding:0 20px 20px;color:var(--mute);max-width:70ch}
-</style>
 <section id="work">
 <h2>Selected work</h2>
 <div class="seg" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="eng" aria-pressed="false">Engineering</button><button type="button" data-f="bi" aria-pressed="false">Models and BI</button></div>
 <div class="list">
-<details data-k="eng" open><summary><div><h3>Debit card cashback engine</h3><small>End-to-end ETL pipeline</small></div></summary><p>Designed and built an SSIS pipeline that draws on CRM, core banking and card data. A rule engine driven by dynamic SQL filters transactions and calculates cashback for each campaign, handles reversals and refunds, and keeps a full audit trail.</p></details>
-<details data-k="eng"><summary><div><h3>Regulatory reporting and API integration</h3><small>Saudi Central Bank requirements</small></div></summary><p>Led a new build of 12+ Power BI reports covering areas such as account statements, fund transfers and card payments, and connected them to integration middleware through C# web service APIs.</p></details>
-<details data-k="eng"><summary><div><h3>Reconciliation data platform</h3><small>Bronze, silver and gold layers</small></div></summary><p>Engineered a layered ETL architecture in SSIS to feed the bank's reconciliation process.</p></details>
-<details data-k="bi"><summary><div><h3>Statistical reporting semantic model</h3><small>Economics and research</small></div></summary><p>Built a model of 40+ tables and 400+ data points that parses complex JSON from central bank APIs. It saved about $500K in capital spend and 10 working days a month.</p></details>
-<details data-k="bi"><summary><div><h3>Counter fraud compliance model</h3><small>Self-service BI</small></div></summary><p>Designed a semantic model across 5+ source systems and 300+ data elements, then trained business users. Manual reporting that took days now gives answers at once.</p></details>
-<details data-k="bi"><summary><div><h3>Cards semantic layer and dashboard</h3><small>One version of the numbers</small></div></summary><p>Created a single model for credit and debit cards used by Product, Operations, Finance and management. Reporting time fell from 4+ days to seconds.</p></details>
+<details data-k="eng" open><summary><h3>Debit card cashback engine<small>End-to-end ETL pipeline</small></h3></summary><p>Designed and built an SSIS pipeline that draws on CRM, core banking and card data. A rule engine driven by dynamic SQL filters transactions and calculates cashback for each campaign, handles reversals and refunds, and keeps a full audit trail.</p></details>
+<details data-k="eng"><summary><h3>Regulatory reporting and API integration<small>Saudi Central Bank requirements</small></h3></summary><p>Led a new build of 12+ Power BI reports covering areas such as account statements, fund transfers and card payments, and connected them to integration middleware through C# web service APIs.</p></details>
+<details data-k="eng"><summary><h3>Reconciliation data platform<small>Bronze, silver and gold layers</small></h3></summary><p>Engineered a layered ETL architecture in SSIS to feed the bank's reconciliation process.</p></details>
+<details data-k="bi"><summary><h3>Statistical reporting semantic model<small>Economics and research</small></h3></summary><p>Built a model of 40+ tables and 400+ data points that parses complex JSON from central bank APIs. It saved about $500K in capital spend and 10 working days a month.</p></details>
+<details data-k="bi"><summary><h3>Counter fraud compliance model<small>Self-service BI</small></h3></summary><p>Designed a semantic model across 5+ source systems and 300+ data elements, then trained business users. Manual reporting that took days now gives answers at once.</p></details>
+<details data-k="bi"><summary><h3>Cards semantic layer and dashboard<small>One version of the numbers</small></h3></summary><p>Created a single model for credit and debit cards used by Product, Operations, Finance and management. Reporting time fell from 4+ days to seconds.</p></details>
 </div>
 </section>
-<style>
-.job{display:grid;grid-template-columns:220px 1fr;gap:8px 28px;background:var(--card);border-radius:20px;padding:24px;margin-bottom:14px}
-.job time{color:var(--mute);font-size:15px}.job h3{font-size:21px}.job h4{font-weight:500;color:var(--accent);margin-bottom:8px}.job p{color:var(--mute)}
-@media (max-width:640px){.job{grid-template-columns:1fr}}
-</style>
 <section id="experience">
 <h2>Experience</h2>
 <article class="job"><time>May 2023 to present<br>Al Khobar</time><div><h3>Analytics Engineer</h3><h4>Gulf International Bank</h4><p>Own data solutions from requirements to delivery: pipelines, regulatory reporting, semantic models and Power BI enablement.</p></div></article>
 <article class="job"><time>Nov 2021 to Apr 2023<br>Dammam</time><div><h3>Senior Data Analyst</h3><h4>Raya Financing Company</h4><p>Built executive dashboards for risk, sales pipeline, collections and leads, and set up single-source-of-truth datasets.</p></div></article>
 <article class="job"><time>Nov 2016 to Oct 2021<br>Dammam</time><div><h3>Data Analyst</h3><h4>Almajdouie Holding</h4><p>Served sales, inventory, procurement, finance and HR. Reduced open orders by 70% and uncovered a major stock movement problem.</p></div></article>
 </section>
-<style>
-.group{display:grid;grid-template-columns:220px 1fr;gap:8px 28px;padding:18px 24px;border-top:1px solid var(--line)}.group:first-child{border:0}
-.group h3{font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.chips li{background:var(--raise);border-radius:99px;padding:5px 13px;font-size:14px}
-@media (max-width:640px){.group{grid-template-columns:1fr;padding:18px}}
-</style>
 <section id="skills">
 <h2>Skills</h2>
 <div class="list">
@@ -144,22 +154,12 @@ details p{padding:0 20px 20px;color:var(--mute);max-width:70ch}
 <div class="group"><h3>Domains</h3><ul class="chips"><li>Banking</li><li>Financing and leasing</li><li>Supply chain</li><li>Retail and wholesale</li></ul></div>
 </div>
 </section>
-<style>
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.two>div{background:var(--card);border-radius:20px;padding:24px}
-.two h3{font-size:20px;margin-bottom:12px}.two ul{list-style:none}.two li{padding:9px 0;border-top:1px solid var(--line)}.two li:first-child{border:0}.two li span{display:block;color:var(--mute);font-size:14px}
-@media (max-width:720px){.two{grid-template-columns:1fr}}
-</style>
 <section aria-label="Certifications, education and languages">
 <div class="two">
 <div><h3>Certifications</h3><ul><li>Fabric Analytics Engineer Associate<span>Microsoft, DP-600</span></li><li>Power BI Data Analyst Associate<span>Microsoft, PL-300</span></li><li>Analytics Developer and Administrator<span>Incorta</span></li><li>Certified Data Analyst<span>MicroStrategy</span></li><li>Cloud Infrastructure Foundations Associate<span>Oracle</span></li></ul></div>
 <div><h3>Education</h3><ul><li>Master of Computer Applications<span>MIT WPU, Pune, 2016</span></li><li>B.Sc. Computer Science<span>University of Pune, 2014</span></li></ul><h3 style="margin-top:24px">Languages</h3><ul><li>English<span>Full professional</span></li><li>Hindi and Urdu<span>Native</span></li><li>Arabic<span>Basic working</span></li></ul></div>
 </div>
 </section>
-<style>
-#contact{padding-bottom:56px}#contact h2{margin-bottom:8px}#contact p{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
-</style>
 <section id="contact">
 <h2>Let's talk</h2>
 <p>Email me at khanvickar009@gmail.com or message me on LinkedIn.</p>
